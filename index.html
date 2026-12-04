@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Výkup přímo – výkup bytů, domů a pozemků v Brně a okolí</title>
+<meta name="description" content="Kupujeme byty, domy a pozemky v Brně a okolí přímo od majitelů. Pošlete poptávku formulářem, přijedeme na prohlídku a dostanete nabídku.">
+<meta property="og:title" content="Výkup přímo – Brno a okolí">
+<meta property="og:description" content="Výkup bytů, domů a pozemků v Brně a okolí. Poptávka přes formulář, prohlídka a nabídka.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta name="theme-color" content="#141414">
+<link rel="preload" href="fonts/archivo.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<style>
+/* Varianta C: plakátový, „vývěskový“ styl – černá, signální oranžová, světle šedá, zúžený grotesk Archivo
+   v tučných řezech, silné černé linky a rámy, ostré rohy, čísla dnů jako velké číslice. */
+@font-face{font-family:"Archivo";src:url(fonts/archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+:root{
+  --black:#141414; --black-2:#1f1f1f; --orange:#ff7a1a; --orange-d:#e8650a;
+  --grey:#ececea; --grey-2:#dededb; --white:#fff;
+  --ink:#141414; --muted:#4d4d4a; --line:#cfcfca;
+  --err:#a3261c;
+  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--white);color:var(--ink);font:400 18px/1.55 var(--f);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--ink);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{margin:0 0 .4em;font-weight:800;line-height:1;letter-spacing:-.02em;font-stretch:80%}
+p{margin:0 0 1em}
+
+/* header: černý pruh */
+.hd{background:var(--black);color:#fff;position:sticky;top:0;z-index:20}
+.hd__in{display:flex;align-items:center;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-weight:800;font-size:24px;letter-spacing:-.02em;font-stretch:85%}
+.brand .dot{width:18px;height:18px;border-radius:50%;background:var(--orange);flex:none}
+.brand small{font-weight:600;font-size:13px;letter-spacing:.04em;color:#bdbdbd;margin-left:4px;font-stretch:100%}
+.nav{display:flex;gap:26px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.nav a:hover{color:var(--orange)}
+.burger{display:none;background:none;border:0;padding:8px;margin-left:auto;color:#fff;cursor:pointer}
+.burger svg{width:28px;height:28px}
+.mnav{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--orange);color:var(--black);text-decoration:none;border:2px solid var(--orange);
+  font:800 17px/1 var(--f);padding:17px 26px;border-radius:0;cursor:pointer;transition:background .15s;white-space:nowrap;text-transform:uppercase;letter-spacing:.02em}
+.btn:hover{background:var(--orange-d);border-color:var(--orange-d);color:var(--black)}
+.btn--black{background:var(--black);border-color:var(--black);color:#fff}
+.btn--black:hover{background:#2c2c2c;border-color:#2c2c2c;color:#fff}
+.btn--ghost{background:transparent;border-color:#fff;color:#fff}
+.btn--ghost:hover{background:#fff;color:var(--black);border-color:#fff}
+.btn--sm{padding:11px 18px;font-size:15px}
+.btn--block{width:100%}
+.btn svg{width:20px;height:12px}
+
+/* hero: černý blok, vlevo velký nadpis, vpravo bílý formulář v oranžovém rámu */
+.hero{background:var(--black);color:#fff;padding:64px 0 0}
+.hero__in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.tag{display:inline-block;background:var(--orange);color:var(--black);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;margin:0 0 26px}
+.hero h1{font-size:clamp(48px,6.6vw,96px);line-height:.94;letter-spacing:-.035em;font-stretch:72%;text-transform:uppercase;margin-bottom:.35em}
+.hero h1 .o{color:var(--orange)}
+.lead{font-size:21px;color:#dcdcdc;max-width:32em}
+.hero__facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:34px;border-top:2px solid #3a3a3a}
+.hero__facts div{padding:18px 18px 18px 0;border-bottom:2px solid #3a3a3a}
+.hero__facts div:nth-child(odd){border-right:2px solid #3a3a3a;margin-right:18px}
+.hero__facts b{display:block;font-weight:800;font-size:30px;letter-spacing:-.02em;font-stretch:80%;color:var(--orange);line-height:1.05}
+.hero__facts span{display:block;color:#cfcfcf;font-size:16px;margin-top:4px}
+.hero__photo{margin-top:56px;position:relative}
+.hero__photo img{width:100%;height:380px;object-fit:cover;object-position:50% 55%;filter:saturate(.9)}
+.hero__photo .cap{position:absolute;left:28px;bottom:0;transform:translateY(50%);background:var(--orange);color:var(--black);font-weight:800;font-size:18px;padding:14px 20px;font-stretch:85%}
+
+/* form */
+.card-f{background:#fff;color:var(--ink);border:4px solid var(--orange);padding:30px 30px 26px;scroll-margin-top:96px;position:relative;z-index:2}
+.card-f h2{font-size:36px;text-transform:uppercase;letter-spacing:-.02em}
+.hint{color:var(--muted);font-size:16px;margin-bottom:20px}
+.g{margin:0 0 16px}
+.l{display:block;font-weight:700;font-size:15px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg label{margin:0;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;text-align:center;padding:11px 2px;font-weight:700;font-size:16px;cursor:pointer;border:2px solid var(--black);background:#fff}
+.seg input:checked+span{background:var(--black);color:#fff;box-shadow:inset 0 -4px 0 var(--orange)}
+.seg input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+input[type=text],input[type=tel]{width:100%;font:500 17px/1.3 var(--f);padding:13px 12px;border:2px solid var(--black);border-radius:0;background:#fff;color:var(--ink)}
+input::placeholder{color:#8a8a86}
+input[type=text]:focus,input[type=tel]:focus{outline:none;box-shadow:4px 4px 0 var(--orange)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45}
+.cons input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--black)}
+.e{display:none;color:var(--err);font-weight:700;font-size:15px;margin-top:5px}
+.bad .e{display:block}
+.bad input[type=text],.bad input[type=tel]{border-color:var(--err)}
+.bad .seg span{border-color:var(--err)}
+.after{color:var(--muted);font-size:15px;margin:12px 0 0}
+.thx .ok{width:58px;height:58px;background:var(--orange);display:grid;place-items:center;margin-bottom:16px}
+.thx h2{font-size:38px}
+.sum{border-top:2px solid var(--black);border-bottom:2px solid var(--black);margin:18px 0}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border-bottom:0}
+.sum span{color:var(--muted)}
+.linkbtn{background:none;border:0;font:700 16px var(--f);color:var(--ink);text-decoration:underline;cursor:pointer;padding:0}
+
+/* sections */
+.s{padding:110px 0 84px}
+.s--grey{background:var(--grey)}
+.s--black{background:var(--black);color:#e6e6e6}
+.s--black h2,.s--black h3{color:#fff}
+.h2{font-size:clamp(36px,4.4vw,64px);text-transform:uppercase;letter-spacing:-.03em;font-stretch:74%}
+.s--black .h2{color:#fff}
+.intro{max-width:620px;font-size:19px;color:var(--muted)}
+.s--black .intro{color:#c4c4c4}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;border-bottom:4px solid var(--black);padding-bottom:18px;margin-bottom:36px}
+.s--black .shead{border-bottom-color:#fff}
+.shead .h2{margin:0}
+.shead .intro{margin:0;text-align:right}
+
+/* co kupujeme: tři sloupce oddělené silnými linkami */
+.buy{display:grid;grid-template-columns:repeat(3,1fr)}
+.buy article{padding:0 32px;border-left:2px solid var(--black)}
+.buy article:first-child{padding-left:0;border-left:0}
+.buy h3{font-size:44px;text-transform:uppercase;margin-bottom:14px}
+.buy h3::after{content:"";display:block;width:54px;height:8px;background:var(--orange);margin-top:12px}
+.buy p{font-size:18px}
+.buy .small{font-size:16px;color:var(--muted)}
+
+/* postup: velké oranžové číslice v řadě */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid #3a3a3a}
+.steps li{padding:26px 22px 10px 0;border-right:2px solid #3a3a3a;margin-right:22px}
+.steps li:last-child{border-right:0;margin-right:0}
+.steps .n{display:block;font-weight:900;font-size:84px;line-height:.9;color:var(--orange);letter-spacing:-.04em;font-stretch:72%}
+.steps .t{display:block;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd;margin:14px 0 6px}
+.steps h3{font-size:26px;text-transform:uppercase;margin-bottom:8px}
+.steps p{margin:0;color:#cfcfcf;font-size:16px}
+.note{margin-top:36px;font-size:16px;color:#bdbdbd;max-width:900px;border-left:6px solid var(--orange);padding-left:18px}
+
+/* cena: foto vlevo, text vpravo */
+.price{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.price figure{margin:0;border:4px solid var(--black)}
+.price figure img{width:100%;aspect-ratio:4/3.6;object-fit:cover}
+.price h2{margin-bottom:20px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px;border:2px solid var(--black)}
+.pm>div{padding:20px 22px}
+.pm>div+div{border-left:2px solid var(--black)}
+.pm h3{font-size:22px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.pm h3 i{font-style:normal;font-weight:900;font-size:26px;color:var(--orange-d)}
+.pm ul{margin:0;padding-left:18px}
+.pm li{margin:5px 0}
+
+/* podklady */
+.prep{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.docs{list-style:none;margin:0;padding:0;counter-reset:d}
+.docs li{counter-increment:d;display:grid;grid-template-columns:64px 1fr;gap:10px;padding:16px 0;border-bottom:2px solid var(--black)}
+.docs li:first-child{border-top:2px solid var(--black)}
+.docs li::before{content:counter(d,decimal-leading-zero);font-weight:900;font-size:30px;color:var(--orange-d);line-height:1;font-stretch:75%}
+.docs small{display:block;color:var(--muted);font-size:15px}
+
+/* otázky */
+.qa{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.qa>div{border-top:2px solid #3a3a3a;padding:22px 0 26px}
+.qa h3{font-size:25px;margin-bottom:8px;letter-spacing:-.01em}
+.qa p{margin:0;color:#c9c9c9}
+
+/* závěrečná výzva: oranžový pás */
+.end{background:var(--orange);color:var(--black)}
+.end__in{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:60px 0}
+.end h2{font-size:clamp(34px,4.2vw,60px);text-transform:uppercase;margin-bottom:.2em}
+.end p{margin:0;font-size:20px;font-weight:500}
+
+/* footer */
+.ft{background:var(--black);color:#c9c9c9;padding:48px 0 36px;font-size:16px;border-top:4px solid var(--orange)}
+.ft a{color:#fff}
+.ft__in{display:grid;grid-template-columns:1.2fr .8fr 1.2fr;gap:32px}
+.ft h4{margin:0 0 10px;color:#fff;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.ft ul{list-style:none;padding:0;margin:0}
+.ft li{margin:5px 0}
+.bottom{margin-top:32px;padding-top:18px;border-top:1px solid #333;font-size:15px;color:#9a9a9a}
+.bottom a{color:#c9c9c9}
+
+dialog{border:4px solid var(--black);border-radius:0;padding:30px;max-width:560px;width:calc(100% - 32px);font:400 17px/1.55 var(--f);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+dialog h2{font-size:32px;text-transform:uppercase}
+
+.sticky{display:none}
+
+@media (max-width:1000px){
+  .nav,.hd .btn--sm{display:none}
+  .burger{display:block}
+  .hd__in{position:relative;height:64px}
+  .mnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--black);border-top:1px solid #333;padding:6px 28px 14px}
+  .mnav.on{display:block}
+  .mnav a{display:block;padding:11px 0;color:#fff;text-decoration:none;font-size:18px;border-bottom:1px solid #333}
+  .hero__in{grid-template-columns:1fr;gap:40px}
+  .buy{grid-template-columns:1fr;gap:36px}
+  .buy article{padding:28px 0 0;border-left:0;border-top:2px solid var(--black)}
+  .buy article:first-child{padding-top:0;border-top:0}
+  .steps{grid-template-columns:1fr}
+  .steps li{display:grid;grid-template-columns:80px 1fr;column-gap:18px;border-right:0;margin-right:0;border-bottom:2px solid #3a3a3a;padding:20px 0}
+  .steps .n{grid-row:span 3;font-size:64px}
+  .steps .t{margin-top:0}
+  .price,.prep{grid-template-columns:1fr;gap:36px}
+  .qa{grid-template-columns:1fr}
+  .end__in{grid-template-columns:1fr}
+  .ft__in{grid-template-columns:1fr 1fr}
+  .s{padding:90px 0 60px}
+  .shead{flex-direction:column;align-items:flex-start;gap:12px}
+  .shead .intro{text-align:left}
+}
+@media (max-width:600px){
+  body{font-size:17px;padding-bottom:76px}
+  .wrap{padding:0 18px}
+  .hero{padding:36px 0 0}
+  .hero__facts{grid-template-columns:1fr}
+  .hero__facts div:nth-child(odd){border-right:0;margin-right:0}
+  .hero__photo img{height:240px}
+  .hero__photo .cap{left:18px;font-size:16px}
+  .two{grid-template-columns:1fr;gap:0}
+  .seg{grid-template-columns:repeat(2,1fr)}
+  .card-f{padding:24px 18px 22px}
+  .pm{grid-template-columns:1fr}
+  .pm>div+div{border-left:0;border-top:2px solid var(--black)}
+  .ft__in{grid-template-columns:1fr}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:center;background:var(--orange);color:var(--black);
+    font:800 17px/1 var(--f);text-decoration:none;padding:20px 16px calc(20px + env(safe-area-inset-bottom));text-transform:uppercase;letter-spacing:.03em;transition:transform .2s}
+  .sticky.off{transform:translateY(110%)}
+}
+@media print{
+  body *{visibility:hidden}
+  #podklady,#podklady *{visibility:visible}
+  #podklady{position:absolute;left:0;top:0;width:100%;background:#fff}
+  .printbtn{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap hd__in">
+    <a class="brand" href="#top" aria-label="Výkup přímo, úvod"><span class="dot" aria-hidden="true"></span>Výkup přímo <small>Brno a okolí</small></a>
+    <nav class="nav" aria-label="Hlavní navigace">
+      <a href="#kupujeme">Co kupujeme</a>
+      <a href="#postup">Postup</a>
+      <a href="#cena">Cena</a>
+      <a href="#podklady">Podklady</a>
+      <a href="#otazky">Otázky</a>
+    </nav>
+    <a class="btn btn--sm" href="#poptavka">Poslat poptávku</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav"><span class="vh">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <nav class="mnav" id="mnav" aria-label="Menu">
+      <a href="#kupujeme">Co kupujeme</a>
+      <a href="#postup">Postup</a>
+      <a href="#cena">Cena</a>
+      <a href="#podklady">Podklady</a>
+      <a href="#otazky">Otázky</a>
+      <a href="#poptavka">Poslat poptávku</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Úvod">
+  <div class="wrap hero__in">
+    <div class="hero__text">
+      <p class="tag">Výkup nemovitostí · Brno a okolí</p>
+      <h1>Prodejte byt, dům nebo pozemek <span class="o">přímo&nbsp;nám</span></h1>
+      <p class="lead">Bez inzerátu a bez zástupů zájemců na prohlídkách. Pošlete poptávku přes formulář, přijedeme se podívat a dostanete jednu konkrétní nabídku.</p>
+      <div class="hero__facts">
+        <div><b>až 90 %</b><span>tržní hodnoty, podle stavu, místa a právních vad</span></div>
+        <div><b>do 24 hodin</b><span>můžete mít peníze od podpisu smlouvy</span></div>
+        <div><b>0 Kč provize</b><span>převod i právní servis platíme my</span></div>
+        <div><b>i s hypotékou</b><span>nebo exekucí – dluh vyrovnáme z kupní ceny</span></div>
+      </div>
+    </div>
+
+    <div class="card-f" id="poptavka">
+      <div id="formwrap">
+        <h2>Poptávka výkupu</h2>
+        <p class="hint">Vyplňte pár údajů. Odesláním se k ničemu nezavazujete.</p>
+        <form id="lead" novalidate>
+          <div class="g" id="g-typ">
+            <span class="l" id="typ-l">Co prodáváte</span>
+            <div class="seg" role="radiogroup" aria-labelledby="typ-l">
+              <label><input type="radio" name="typ" value="Byt"><span>Byt</span></label>
+              <label><input type="radio" name="typ" value="Dům"><span>Dům</span></label>
+              <label><input type="radio" name="typ" value="Pozemek"><span>Pozemek</span></label>
+              <label><input type="radio" name="typ" value="Jiné"><span>Jiné</span></label>
+            </div>
+            <div class="e">Vyberte, co prodáváte.</div>
+          </div>
+          <div class="g" id="g-kde">
+            <label class="l" for="kde">Adresa nebo obec</label>
+            <input type="text" id="kde" name="kde" list="obce" autocomplete="off" placeholder="např. Brno-Líšeň nebo Modřice">
+            <datalist id="obce"><option value="Brno-střed"><option value="Brno-Královo Pole"><option value="Brno-Žabovřesky"><option value="Brno-Židenice"><option value="Brno-Líšeň"><option value="Brno-Bystrc"><option value="Brno-Bohunice"><option value="Brno-Lesná"><option value="Kuřim"><option value="Tišnov"><option value="Šlapanice"><option value="Modřice"><option value="Rosice"><option value="Židlochovice"><option value="Slavkov u Brna"><option value="Ivančice"><option value="Vyškov"><option value="Blansko"></datalist>
+            <div class="e">Napište aspoň obec nebo městskou část.</div>
+          </div>
+          <div class="two">
+            <div class="g" id="g-jm">
+              <label class="l" for="jm">Jméno a příjmení</label>
+              <input type="text" id="jm" name="jm" autocomplete="name">
+              <div class="e">Vyplňte prosím jméno a příjmení.</div>
+            </div>
+            <div class="g" id="g-tel">
+              <label class="l" for="tel">Telefon</label>
+              <input type="tel" id="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="777 123 456">
+              <div class="e">Zkontrolujte číslo, chybí v něm číslice.</div>
+            </div>
+          </div>
+          <div class="g" id="g-ok">
+            <label class="cons"><input type="checkbox" id="ok" name="ok"><span>Souhlasím se <a href="#gdpr" data-d="d-gdpr">zpracováním osobních údajů</a>, abyste mi mohli poslat nabídku.</span></label>
+            <div class="e">Bez souhlasu vám nabídku nemůžeme poslat.</div>
+          </div>
+          <button class="btn btn--block" type="submit">Poslat poptávku <svg viewBox="0 0 22 14" aria-hidden="true"><path d="M0 7h19M13 1l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></button>
+          <p class="after">Ozveme se v pracovní dny, Po–Pá 8–18.</p>
+        </form>
+      </div>
+      <div class="thx" id="thx" hidden tabindex="-1">
+        <div class="ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#141414" stroke-width="3" fill="none"/></svg></div>
+        <h2>Máme vaši poptávku</h2>
+        <p>Díky. Ozveme se v pracovní dny (Po–Pá 8–18) a domluvíme prohlídku. Mezitím se podívejte, <a href="#podklady">jaké podklady se hodí</a>.</p>
+        <div class="sum" id="sum"></div>
+        <button type="button" class="linkbtn" id="edit">Opravit údaje</button>
+      </div>
+      <!-- BACKEND: tady se v ostré verzi napojí odeslání (vlastní endpoint / CRM). Prototyp nic neposílá. -->
+    </div>
+  </div>
+  <div class="hero__photo">
+    <img src="img/brno-vecer.webp" alt="Brněnská ulice s bytovými domy za soumraku" width="1280" height="720">
+    <div class="wrap" style="position:relative;height:0"><span class="cap">Vykupujeme v celém Brně a v obcích v okolí</span></div>
+  </div>
+</section>
+
+<section class="s" id="kupujeme">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="h2">Co kupujeme</h2>
+      <p class="intro">Na stavu nesejde. Koupíme zrekonstruovaný byt i dům, který roky čeká na opravu.</p>
+    </div>
+    <div class="buy">
+      <article>
+        <h3>Byty</h3>
+        <p>Panelové i cihlové byty v osobním vlastnictví. Družstevní byty řešíme podle stanov družstva.</p>
+        <p class="small">Nevadí, pokud v bytě bydlí nájemník.</p>
+      </article>
+      <article>
+        <h3>Domy</h3>
+        <p>Rodinné domy, dvojdomky a chalupy v Brně i na Brněnsku, s pozemkem i bez něj.</p>
+      </article>
+      <article>
+        <h3>Pozemky</h3>
+        <p>Stavební parcely, zahrady, sady i louky. Vykoupíme také spoluvlastnický podíl.</p>
+        <p class="small">Stačí parcelní číslo a katastrální území.</p>
+      </article>
+    </div>
+    <p style="margin-top:40px;border-top:2px solid var(--black);padding-top:18px">Garáž, nebytový prostor nebo podíl po dědictví? Ve formuláři zvolte „Jiné“ a probereme to spolu.</p>
+  </div>
+</section>
+
+<section class="s s--black" id="postup">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="h2">Od poptávky k penězům</h2>
+      <p class="intro">Pět kroků. Časy jsou orientační.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><span class="t">Po odeslání poptávky</span><h3>Ozveme se</h3><p>Projdeme s vámi základní informace o nemovitosti a domluvíme prohlídku.</p></li>
+      <li><span class="n">2</span><span class="t">Do 1–3 dnů</span><h3>Prohlídka</h3><p>Přijedeme k vám, nemovitost si projdeme a podíváme se do katastru.</p></li>
+      <li><span class="n">3</span><span class="t">Po prohlídce</span><h3>Nabídka</h3><p>Dostanete cenu a vysvětlení, jak jsme ji spočítali. Čas na rozmyšlenou máte.</p></li>
+      <li><span class="n">4</span><span class="t">Když souhlasíte</span><h3>Smlouva</h3><p>Návrh smlouvy vám pošleme předem. Podpisy se úředně ověřují.</p></li>
+      <li><span class="n">5</span><span class="t">Do 24 h od podpisu</span><h3>Peníze</h3><p>Dohodnutou částku odešleme na váš účet.</p></li>
+    </ol>
+    <p class="note">Nového vlastníka zapíše katastr nemovitostí, který má zákonnou ochrannou lhůtu 20 dní. Část kupní ceny proto může být do zápisu uložena v úschově. Jak to bude u vás, vám řekneme předem.</p>
+  </div>
+</section>
+
+<section class="s s--grey" id="cena">
+  <div class="wrap price">
+    <figure>
+      <img src="img/dum-zahrada.webp" alt="Starší rodinný dům se zahradou a dřevěným plotem u Brna" width="1152" height="864">
+    </figure>
+    <div>
+      <h2 class="h2">Jak počítáme cenu</h2>
+      <p>Porovnáváme, za kolik se v okolí opravdu prodaly podobné byty, domy a pozemky. Pak odečteme náklady na opravy, vyklizení nebo vyrovnání dluhů, které na nemovitosti váznou.</p>
+      <p>Výkupní cena je nižší než cena při prodeji přes inzerát. Platíte ji za to, že nečekáte na kupce, nemáte opakované prohlídky a obchod nespadne na poslední chvíli.</p>
+      <p>Pokud máte dost času a nemovitost je v dobrém stavu, může být výhodnější běžný prodej. Řekneme vám to rovnou.</p>
+      <div class="pm">
+        <div><h3><i aria-hidden="true">+</i>Cenu zvedá</h3><ul><li>dobrá lokalita a doprava</li><li>čisté vlastnictví bez zástav</li><li>nemovitost bez nájemníků</li><li>novější rekonstrukce</li></ul></div>
+        <div><h3><i aria-hidden="true">−</i>Cenu snižuje</h3><ul><li>exekuce, zástavy, břemena</li><li>neshodnutí spoluvlastníci</li><li>havarijní stav</li><li>nutné vyklizení</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="podklady">
+  <div class="wrap prep">
+    <div>
+      <h2 class="h2">Co si připravit</h2>
+      <p class="intro">Poptávku odešlete i bez podkladů. Když je budete mít po ruce, prohlídka a smlouva půjdou rychleji.</p>
+      <button type="button" class="btn btn--black printbtn" id="print">Vytisknout seznam</button>
+    </div>
+    <ul class="docs">
+      <li><span>List vlastnictví nebo přesná adresa<small>výpis z katastru si stáhneme sami</small></span></li>
+      <li><span>Kupní či darovací smlouva nebo usnesení o dědictví<small>doklad o tom, jak jste nemovitost nabyli</small></span></li>
+      <li><span>Smlouva o hypotéce a aktuální zůstatek<small>jen pokud na nemovitosti hypotéka je</small></span></li>
+      <li><span>Exekuční příkazy nebo vyčíslení dluhu<small>pokud se nemovitosti týkají</small></span></li>
+      <li><span>Průkaz energetické náročnosti<small>pokud ho máte; jinak ho zajistíme</small></span></li>
+      <li><span>Občanské průkazy všech vlastníků<small>k podpisu smlouvy</small></span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="s s--black" id="otazky">
+  <div class="wrap">
+    <div class="shead">
+      <h2 class="h2">Otázky a odpovědi</h2>
+    </div>
+    <div class="qa">
+      <div><h3>Zavazuje mě prohlídka nebo nabídka?</h3><p>Ne. Nic nepodepisujete, dokud se nerozhodnete pro smlouvu. Když nabídku odmítnete, dál vás nebudeme oslovovat.</p></div>
+      <div><h3>Na bytě je hypotéka. Jde to vykoupit?</h3><p>Jde. Zůstatek úvěru splatíme bance z kupní ceny, zbytek dostanete vy.</p></div>
+      <div><h3>Hrozí mi dražba. Není pozdě?</h3><p>Čím dřív se ozvete, tím víc možností máte. Pro majitele bývá výkup výhodnější než dražba.</p></div>
+      <div><h3>Můžu v bytě po prodeji ještě bydlet?</h3><p>Termín předání se domluví ve smlouvě. Stěhovat se nemusíte hned po podpisu.</p></div>
+      <div><h3>Vlastníme nemovitost s příbuznými a neshodneme se.</h3><p>Celou nemovitost mohou prodat jen všichni vlastníci dohromady. Pokud se nedohodnete, lze vykoupit jen váš podíl.</p></div>
+      <div><h3>Kdo za výkupem stojí?</h3><p>Provozovatelem je M&amp;M reality holding a. s., IČO 27487768. Kupujícího najdete jmenovitě ve smlouvě.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" aria-label="Poptávka">
+  <div class="wrap end__in">
+    <div>
+      <h2>Kolik za vaši nemovitost nabídneme?</h2>
+      <p>Pošlete poptávku formulářem. Je nezávazná a zdarma.</p>
+    </div>
+    <a class="btn btn--black" href="#poptavka">Poslat poptávku <svg viewBox="0 0 14 22" aria-hidden="true"><path d="M7 21V2M1 8l6-6 6 6" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></a>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Výkup přímo <small>Brno a okolí</small></a>
+        <p style="margin-top:14px">Výkup bytů, domů a pozemků v Brně a okolí. Kontaktovat nás můžete přes formulář na této stránce.</p>
+      </div>
+      <div>
+        <h4>Na stránce</h4>
+        <ul>
+          <li><a href="#kupujeme">Co kupujeme</a></li>
+          <li><a href="#postup">Postup</a></li>
+          <li><a href="#cena">Cena</a></li>
+          <li><a href="#podklady">Podklady</a></li>
+          <li><a href="#otazky">Otázky</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Provozovatel</h4>
+        <p>M&amp;M reality holding a. s.<br>IČO 27487768<br>Krakovská 583/9, Nové Město, 110 00 Praha 1<br>Spisová značka B 14537 vedená u Městského soudu v Praze</p>
+        <p><a href="mailto:info@vykupprimo.cz">info@vykupprimo.cz</a></p>
+      </div>
+    </div>
+    <div class="bottom">© 2026 Výkup přímo · <a href="#podminky" data-d="d-op">Obchodní podmínky</a> · <a href="#gdpr" data-d="d-gdpr">Ochrana osobních údajů</a> · Bez cookies a měření návštěvnosti.</div>
+  </div>
+</footer>
+
+<dialog id="d-op"><h2>Obchodní podmínky</h2><p>Provozovatel: M&amp;M reality holding a. s., IČO 27487768.</p><p>Úplné znění obchodních podmínek zveřejní provozovatel před spuštěním služby.</p><form method="dialog"><button class="btn btn--black">Zavřít</button></form></dialog>
+<dialog id="d-gdpr"><h2>Ochrana osobních údajů</h2><p>Správce: M&amp;M reality holding a. s., IČO 27487768, Krakovská 583/9, 110 00 Praha 1.</p><p>Údaje z formuláře použijeme jen k tomu, abychom vám připravili a poslali nabídku. Úplné znění zásad zveřejní provozovatel před spuštěním služby.</p><form method="dialog"><button class="btn btn--black">Zavřít</button></form></dialog>
+
+<a class="sticky" id="sticky" href="#poptavka">Poslat poptávku</a>
+
+<script>
+(function(){
+  var f=document.getElementById('lead');
+  function g(id){return document.getElementById('g-'+id)}
+  function mark(id,bad){g(id).classList.toggle('bad',bad);g(id).querySelectorAll('input').forEach(function(i){bad?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid')});return bad}
+  function typ(){var c=f.querySelector('[name=typ]:checked');return c?c.value:''}
+  function clr(e){var w=e.target.closest('.g');if(w&&w.classList.contains('bad')){w.classList.remove('bad');w.querySelectorAll('input').forEach(function(i){i.removeAttribute('aria-invalid')})}}
+  f.addEventListener('input',clr);f.addEventListener('change',clr);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var tel=f.tel.value.replace(/[\s\-()\/]/g,'');
+    var r=[mark('typ',!typ()),mark('kde',f.kde.value.trim().length<2),mark('jm',f.jm.value.trim().length<2),
+           mark('tel',!/^(\+?420)?[1-9]\d{8}$/.test(tel)&&!/^\+\d{9,14}$/.test(tel)),mark('ok',!f.ok.checked)];
+    if(r.indexOf(true)>-1){var b=f.querySelector('.bad input');b&&b.focus();return}
+    // BACKEND: v ostré verzi zde odeslat data. Prototyp nic neodesílá (žádný fetch/XHR).
+    var s=document.getElementById('sum');s.innerHTML='';
+    [['Nemovitost',typ()],['Kde',f.kde.value.trim()],['Jméno a příjmení',f.jm.value.trim()],['Telefon',f.tel.value.trim()]].forEach(function(x){
+      var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');a.textContent=x[0];b.textContent=x[1];d.appendChild(a);d.appendChild(b);s.appendChild(d)});
+    document.getElementById('formwrap').hidden=true;var t=document.getElementById('thx');t.hidden=false;t.focus();
+  });
+  document.getElementById('edit').addEventListener('click',function(){document.getElementById('thx').hidden=true;document.getElementById('formwrap').hidden=false;f.kde.focus()});
+  document.querySelectorAll('[data-d]').forEach(function(a){a.addEventListener('click',function(e){var d=document.getElementById(a.dataset.d);if(d&&d.showModal){e.preventDefault();d.showModal()}})});
+  document.getElementById('print').addEventListener('click',function(){window.print()});
+  var bg=document.querySelector('.burger'),mn=document.getElementById('mnav');
+  bg.addEventListener('click',function(){var o=mn.classList.toggle('on');bg.setAttribute('aria-expanded',o)});
+  mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('on');bg.setAttribute('aria-expanded','false')})});
+  var st=document.getElementById('sticky'),p=document.getElementById('poptavka');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){st.classList.toggle('off',en[0].isIntersecting)}).observe(p)}
+})();
+</script>
+</body>
+</html>
