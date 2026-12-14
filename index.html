@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Výkup přímo – výkup bytů, domů a pozemků v Brně a okolí</title>
-<meta name="description" content="Kupujeme byty, domy a pozemky v Brně a okolí přímo od majitelů. Pošlete poptávku formulářem, přijedeme na prohlídku a dostanete nabídku.">
-<meta property="og:title" content="Výkup přímo – Brno a okolí">
-<meta property="og:description" content="Výkup bytů, domů a pozemků v Brně a okolí. Poptávka přes formulář, prohlídka a nabídka.">
+<title>Moje reality Brno – prodej bytu nebo domu v Brně a okolí</title>
+<meta name="description" content="Byt nebo dům v Brně, který chcete prodat? Pojďme na to spolu. Nezávazný odhad ceny a pomoc s prodejem v Brně a okolí. Napište nám přes formulář.">
+<meta property="og:title" content="Moje reality Brno – Brno a okolí">
+<meta property="og:description" content="Odhad a pomoc s prodejem bytu nebo domu v Brně a okolí.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="cs_CZ">
-<meta name="theme-color" content="#141414">
-<link rel="preload" href="fonts/archivo.woff" as="font" type="font/woff" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFF3E8">
+<link rel="preload" href="fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/nunito.css">
+<link rel="stylesheet" href="fonts/caveat.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF3E8'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23F2655A'/%3E%3C/svg%3E">
 <style>
 /* Varianta C: plakátový, „vývěskový“ styl – černá, signální oranžová, světle šedá, zúžený grotesk Archivo
    v tučných řezech, silné černé linky a rámy, ostré rohy, čísla dnů jako velké číslice. */
-@font-face{font-family:"Archivo";src:url(fonts/archivo.woff) format("woff");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+
 :root{
   --black:#141414; --black-2:#1f1f1f; --orange:#ff7a1a; --orange-d:#e8650a;
   --grey:#ececea; --grey-2:#dededb; --white:#fff;
   --ink:#141414; --muted:#4d4d4a; --line:#cfcfca;
   --err:#a3261c;
-  --f:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
@@ -308,14 +310,92 @@ dialog h2{font-size:32px;text-transform:uppercase}
   .sit__grid{grid-template-columns:1fr}
   .sit{padding:56px 0}
 }
+
+/* ===== Moje reality Brno: krémová + korálová + broskvová, Nunito + rukopisný akcent Caveat ===== */
+:root{--black:#3A2523;--black-2:#4A302C;--orange:#F2655A;--orange-d:#DD5248;--grey:#FFE7D8;--grey-2:#FFCDB5;--white:#FFF3E8;--ink:#3A2523;--muted:#6B4A44;--line:#EBCFBE;--peach:#FFCDB5;--cream:#FFF3E8}
+body{background:var(--cream)}
+h1,h2,h3{font-stretch:100%;letter-spacing:-.015em;line-height:1.08}
+h1,h2,h3,.brand,.nums b,.lidi figcaption b{font-weight:800}
+.hw,.hero h1 .o{font-family:"Caveat",cursive;font-weight:700;color:var(--orange);letter-spacing:0}
+.hero h1 .o{font-size:1.18em;display:inline-block;line-height:.8}
+/* header */
+.hd{background:var(--cream);color:var(--ink);border-bottom:0;box-shadow:0 1px 0 rgba(58,37,35,.08)}
+.brand{color:var(--ink);font-stretch:100%;font-weight:800;letter-spacing:-.01em;font-size:23px}
+.brand .logo-house{width:36px;height:36px;flex:none}
+.brand small{color:var(--muted);font-stretch:100%}
+.hd__note{color:var(--muted)}
+/* buttons: oblé */
+.btn{border-radius:999px;text-transform:none;letter-spacing:0;color:#fff;font-weight:800}
+.btn:hover{color:#fff}
+.btn--black{background:var(--black);border-color:var(--black);color:#fff}
+.btn--black:hover{background:#4A302C;border-color:#4A302C}
+/* hero */
+.hero{background:var(--cream);color:var(--ink)}
+.hero__bg{display:none}
+.hero::after{display:none}
+.hero::before{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:var(--peach);opacity:.75;z-index:0}
+.tag{background:var(--peach);color:var(--ink);border-radius:999px;text-transform:none;letter-spacing:0;font-weight:800;padding:8px 16px}
+.hero h1{text-transform:none;font-stretch:100%;line-height:1.05;letter-spacing:-.02em;font-size:clamp(40px,4.8vw,70px)}
+.lead{color:#5A3E39}
+.hero__mini li{border:0;background:#fff;color:var(--ink);border-radius:999px;text-transform:none;letter-spacing:0;padding:8px 16px;box-shadow:0 4px 14px rgba(58,37,35,.07)}
+.hero__mini li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--orange);margin-right:9px;vertical-align:1px}
+.hero .card-f{border:0;border-radius:32px;box-shadow:0 24px 50px -22px rgba(58,37,35,.35);background:#fff}
+.card-f h2{text-transform:none;letter-spacing:-.015em}
+.l{text-transform:none;letter-spacing:0;font-weight:800}
+.seg span{border:2px solid #E6CFC0;border-radius:14px}
+.seg input:checked+span{background:var(--orange);color:#fff;box-shadow:none;border-color:var(--orange)}
+input[type=text],input[type=tel]{border:2px solid #E6CFC0;border-radius:14px}
+input[type=text]:focus,input[type=tel]:focus{box-shadow:0 0 0 4px rgba(242,101,90,.22);border-color:var(--orange)}
+.thx .ok{border-radius:50%}
+.sum{border-color:#E6CFC0}
+/* pás se službami */
+.nums{background:var(--peach);color:var(--ink);border-top:0;border-bottom:0}
+.nums__in>div{border-right:2px solid rgba(58,37,35,.14)}
+.nums b{font-stretch:100%;letter-spacing:-.02em;color:var(--ink);font-family:"Caveat",cursive;font-weight:700;font-size:clamp(48px,5vw,76px)}
+/* situace */
+.sit{background:var(--cream)}
+.sit__grid{border:0;gap:18px}
+.sit__grid article{border:0;background:#fff;border-radius:26px;box-shadow:0 10px 28px -18px rgba(58,37,35,.3)}
+.sit__grid article:nth-child(even){background:#fff}
+.sit__grid article:nth-child(3n+2){background:#FFF9F3}
+.sit__grid h3{text-transform:none;font-size:28px}
+.sit__grid h3::before{border-radius:999px;background:var(--orange);height:7px}
+.shead{border-bottom:0}
+.h2{text-transform:none;font-stretch:100%}
+/* fotopás */
+.lidi{background:var(--cream);padding:0 0 10px}
+.lidi__grid{gap:18px;max-width:1240px;margin:0 auto;padding:0 28px}
+.lidi figure{border-radius:28px;overflow:hidden}
+.lidi figcaption b{text-transform:none;font-stretch:100%;color:#fff}
+.lidi figcaption b::after{content:"";display:block;width:44px;height:5px;border-radius:999px;background:var(--orange);margin-top:6px}
+/* závěr */
+.end{background:var(--orange);color:#fff}
+.end .btn--black{background:var(--black);border-color:var(--black)}
+.end h2{text-transform:none}
+.end h2 .hw{color:#fff;font-size:1.15em}
+/* patička */
+.ft{background:#3A2523;color:#F1DDD2;border-top:0}
+.ft a{color:#fff}
+.bottom{border-top-color:rgba(255,255,255,.14);color:#D8BDB1}
+.bottom a{color:#F1DDD2}
+dialog{border:0;border-radius:26px}
+dialog h2{text-transform:none}
+.sticky{border-radius:0;text-transform:none;color:#fff}
+@media (max-width:1000px){
+  .nums__in>div:nth-child(-n+2){border-bottom:2px solid rgba(58,37,35,.14)}
+  .hero::before{width:280px;height:280px;right:-100px;top:-90px}
+}
+@media (max-width:600px){
+  .lidi__grid{padding:0 18px}
+}
 </style>
 </head>
 <body>
 
 <header class="hd">
   <div class="wrap hd__in">
-    <a class="brand" href="#top" aria-label="Výkup přímo, úvod"><span class="dot" aria-hidden="true"></span>Výkup přímo <small>Brno a okolí</small></a>
-    <span class="hd__note">Byty · domy · pozemky</span>
+    <a class="brand" href="#top" aria-label="Moje reality Brno, úvod"><svg class="logo-house" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#F2655A"/><path d="M7 16.5L16 9l9 7.5" fill="none" stroke="#FFF3E8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15v8.5h12V15" fill="none" stroke="#FFF3E8" stroke-width="2.6" stroke-linejoin="round"/><path d="M14.5 23.5V19h3v4.5" fill="#FFF3E8"/></svg>moje reality brno</a>
+    <span class="hd__note">Byty · domy · Brno a okolí</span>
   </div>
 </header>
 
@@ -325,7 +405,7 @@ dialog h2{font-size:32px;text-transform:uppercase}
   <div class="wrap hero__in">
     <div class="card-f" id="poptavka">
       <div id="formwrap">
-        <h2>Poptávka výkupu</h2>
+        <h2>Napište nám pár řádků</h2>
         <p class="hint">Vyplňte pár údajů. Odesláním se k ničemu nezavazujete.</p>
         <form id="lead" novalidate>
           <div class="g" id="g-typ">
@@ -367,7 +447,7 @@ dialog h2{font-size:32px;text-transform:uppercase}
       <div class="thx" id="thx" hidden tabindex="-1">
         <div class="ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#141414" stroke-width="3" fill="none"/></svg></div>
         <h2>Máme vaši poptávku</h2>
-        <p>Díky. Ozveme se v pracovní dny (Po–Pá 8–18) a domluvíme prohlídku.</p>
+        <p>Díky. Ozveme se v pracovní dny (Po–Pá 8–18) a domluvíme se na dalším postupu.</p>
         <div class="sum" id="sum"></div>
         <button type="button" class="linkbtn" id="edit">Opravit údaje</button>
       </div>
@@ -375,24 +455,24 @@ dialog h2{font-size:32px;text-transform:uppercase}
     </div>
 
     <div class="hero__text">
-      <p class="tag">Výkup nemovitostí · Brno a okolí</p>
-      <h1>Prodejte byt, dům nebo pozemek <span class="o">přímo&nbsp;nám</span></h1>
-      <p class="lead">Bez inzerátu a bez zástupů zájemců na prohlídkách. Vyplňte formulář, přijedeme se podívat a dostanete jednu konkrétní nabídku.</p>
+      <p class="tag">Reality · Brno a okolí</p>
+      <h1>Byt nebo dům v&nbsp;Brně? Prodáme to <span class="o">spolu.</span></h1>
+      <p class="lead">Napište nám pár řádků přes formulář a ozveme se s nezávazným odhadem ceny i dalším postupem – bez zbytečných složitostí.</p>
       <ul class="hero__mini">
         <li>Nezávazné</li>
-        <li>Bez provize</li>
-        <li>I s hypotékou nebo exekucí</li>
+        <li>Pomoc s celým prodejem</li>
+        <li>Odhad ceny zdarma</li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="nums" aria-label="Výkup v číslech">
+<section class="nums" aria-label="S čím pomůžeme">
   <div class="wrap nums__in">
-    <div><b>až 90 %</b><span>tržní hodnoty, podle stavu, místa a právních vad</span></div>
-    <div><b>1–3 dny</b><span>od poptávky k prohlídce u vás</span></div>
-    <div><b>24 h</b><span>do peněz na účtu od podpisu smlouvy</span></div>
-    <div><b>0 Kč</b><span>provize – převod i právní servis platíme my</span></div>
+    <div><b>odhad</b><span>nezávazný odhad ceny podle prodejů v okolí</span></div>
+    <div><b>prodej</b><span>pomoc s přípravou a jednáním se zájemci</span></div>
+    <div><b>klíče</b><span>doprovodíme vás až k předání nemovitosti</span></div>
+    <div><b>spolu</b><span>na prodej bytu nebo domu nejste sami</span></div>
   </div>
 </section>
 
@@ -400,31 +480,31 @@ dialog h2{font-size:32px;text-transform:uppercase}
   <div class="wrap">
     <div class="shead">
       <h2 class="h2">Situace, které řešíme</h2>
-      <p class="intro">Kupujeme byty, domy i pozemky. Stav ani právní komplikace nejsou překážkou.</p>
+      <p class="intro">Pomáháme s prodejem bytů a domů v Brně a okolí. I když je situace složitější, projdeme ji spolu.</p>
     </div>
     <div class="sit__grid">
-      <article><h3>Exekuce a dluhy</h3><p>Dluhy vázané na nemovitost vyrovnáme z kupní ceny. Blíží-li se dražba, ozvěte se co nejdřív.</p></article>
+      <article><h3>Exekuce a dluhy</h3><p>Dluhy vázané na nemovitost se dají vyřešit při prodeji. Blíží-li se dražba, ozvěte se co nejdřív.</p></article>
       <article><h3>Dědictví</h3><p>Zděděný byt nebo dům, o který se nikdo nechce starat, nebo dědicové, kteří se chtějí vypořádat.</p></article>
       <article><h3>Rozvod</h3><p>Společné bydlení je potřeba rozdělit rychle a bez dalších sporů o prohlídky a kupce.</p></article>
-      <article><h3>Hypotéka</h3><p>Zůstatek úvěru splatíme bance z kupní ceny, zbytek dostanete vy.</p></article>
-      <article><h3>Spoluvlastnictví</h3><p>Koupíme celou nemovitost se souhlasem všech vlastníků, nebo jen váš podíl.</p></article>
-      <article><h3>Dům k opravě</h3><p>Nemovitost před rekonstrukcí, s původním vybavením nebo k vyklizení. Stav nás neodradí.</p></article>
+      <article><h3>Stěhování</h3><p>Čeká vás nová kapitola a starý byt nebo dům je potřeba prodat. Pomůžeme vám to zvládnout v klidu.</p></article>
+      <article><h3>Spoluvlastnictví</h3><p>Když se spoluvlastníci chtějí dohodnout na prodeji celé nemovitosti, nebo řeší svůj podíl.</p></article>
+      <article><h3>Dům k opravě</h3><p>Nemovitost před rekonstrukcí, s původním vybavením nebo k vyklizení. Poradíme, jak ji nejlépe prodat.</p></article>
     </div>
   </div>
 </section>
 
-<section class="lidi" aria-label="Jak výkup vypadá">
+<section class="lidi" aria-label="Jak prodej vypadá">
   <div class="lidi__grid">
     <figure>
       <img src="img/c-konzultace.webp" alt="Majitelka a kupující probírají u stolu podklady k nemovitosti" width="1152" height="864" loading="lazy">
-      <figcaption><b>Prohlídka a nabídka</b>Projdeme nemovitost a vysvětlíme, z čeho nabídka vychází.</figcaption>
+      <figcaption><b>Odhad a postup</b>Projdeme nemovitost a vysvětlíme, z čeho odhad ceny vychází.</figcaption>
     </figure>
     <figure>
-      <img src="img/c-sourozenci.webp" alt="Sourozenci stojí před starším zděděným domem" width="1152" height="864" loading="lazy">
-      <figcaption><b>Dům po rodičích</b>Když se dědicové chtějí dohodnout a nemovitost prodat.</figcaption>
+      <img src="img/nova-kapitola.webp" alt="Klíče od domu, káva a zápisník na dřevěném stole" width="1152" height="864" loading="lazy">
+      <figcaption><b>Nová kapitola</b>Když se stěhujete a starý byt nebo dům prodáváte.</figcaption>
     </figure>
     <figure>
-      <img src="img/dum-zahrada.webp" alt="Starší rodinný dům se zahradou a dřevěným plotem u Brna" width="1152" height="864" loading="lazy">
+      <img src="img/dum-zahrada.webp" alt="Starší rodinný dům se zahradou a dřevěným plotem" width="1152" height="864" loading="lazy">
       <figcaption><b>Domy se zahradou</b>V Brně i v okolních obcích na Brněnsku.</figcaption>
     </figure>
   </div>
@@ -433,7 +513,7 @@ dialog h2{font-size:32px;text-transform:uppercase}
 <section class="end" aria-label="Poptávka">
   <div class="wrap end__in">
     <div>
-      <h2>Kolik za vaši nemovitost nabídneme?</h2>
+      <h2>Kolik stojí váš byt nebo dům? <span class="hw">Zjistíme to spolu.</span></h2>
       <p>Pošlete poptávku formulářem. Je nezávazná a zdarma.</p>
     </div>
     <a class="btn btn--black" href="#poptavka">Poslat poptávku <svg viewBox="0 0 14 22" aria-hidden="true"><path d="M7 21V2M1 8l6-6 6 6" stroke="currentColor" stroke-width="2.4" fill="none"/></svg></a>
@@ -444,10 +524,10 @@ dialog h2{font-size:32px;text-transform:uppercase}
 <footer class="ft">
   <div class="wrap">
     <div class="ft__row">
-      <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Výkup přímo <small>Brno a okolí</small></a>
-      <p class="ft__op"><b>Provozovatel:</b> M&amp;M reality holding a. s., IČO 27487768, Krakovská 583/9, Nové Město, 110 00 Praha 1, spisová značka B 14537 vedená u Městského soudu v Praze · <a href="mailto:info@vykupprimo.cz">info@vykupprimo.cz</a></p>
+      <a class="brand" href="#top"><svg class="logo-house" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#F2655A"/><path d="M7 16.5L16 9l9 7.5" fill="none" stroke="#FFF3E8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 15v8.5h12V15" fill="none" stroke="#FFF3E8" stroke-width="2.6" stroke-linejoin="round"/><path d="M14.5 23.5V19h3v4.5" fill="#FFF3E8"/></svg>moje reality brno</a>
+      <p class="ft__op"><b>Provozovatel:</b> M&amp;M reality holding a. s., IČO 27487768, Krakovská 583/9, Nové Město, 110 00 Praha 1, spisová značka B 14537 vedená u Městského soudu v Praze · <a href="mailto:info@mojerealitybrno.cz">info@mojerealitybrno.cz</a></p>
     </div>
-    <div class="bottom">© 2026 Výkup přímo · <a href="#podminky" data-d="d-op">Obchodní podmínky</a> · <a href="#gdpr" data-d="d-gdpr">Ochrana osobních údajů</a> · Bez cookies a měření návštěvnosti.</div>
+    <div class="bottom">© 2026 Moje reality Brno · <a href="#podminky" data-d="d-op">Obchodní podmínky</a> · <a href="#gdpr" data-d="d-gdpr">Ochrana osobních údajů</a> · Bez cookies a měření návštěvnosti.</div>
   </div>
 </footer>
 
